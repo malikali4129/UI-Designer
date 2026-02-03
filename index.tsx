@@ -5,7 +5,7 @@
 
 //Vibe coded by ammaar@google.com
 
-import { GoogleGenAI } from '@google/genai';
+import OpenRouterAI from './openRouter';
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import ReactDOM from 'react-dom/client';
 
@@ -74,9 +74,9 @@ function App() {
   useEffect(() => {
       const fetchDynamicPlaceholders = async () => {
           try {
-              const apiKey = process.env.API_KEY;
+              const apiKey = process.env.OPENROUTER_API_KEY || process.env.API_KEY;
               if (!apiKey) return;
-              const ai = new GoogleGenAI({ apiKey });
+              const ai = new OpenRouterAI({ apiKey });
               const response = await ai.models.generateContent({
                   model: 'gemini-3-flash-preview',
                   contents: { 
@@ -151,9 +151,9 @@ function App() {
     setDrawerState({ isOpen: true, mode: 'variations', title: 'Variations', data: currentArtifact.id });
 
     try {
-        const apiKey = process.env.API_KEY;
-        if (!apiKey) throw new Error("API_KEY is not configured.");
-        const ai = new GoogleGenAI({ apiKey });
+        const apiKey = process.env.OPENROUTER_API_KEY || process.env.API_KEY;
+        if (!apiKey) throw new Error("OPENROUTER_API_KEY is not configured.");
+        const ai = new OpenRouterAI({ apiKey });
 
         const prompt = `
 You are a master UI/UX designer. Generate 3 RADICAL CONCEPTUAL VARIATIONS of: "${currentSession.prompt}".
@@ -247,9 +247,9 @@ Required JSON Output Format (stream ONE object per line):
     setFocusedArtifactIndex(null); 
 
     try {
-        const apiKey = process.env.API_KEY;
-        if (!apiKey) throw new Error("API_KEY is not configured.");
-        const ai = new GoogleGenAI({ apiKey });
+        const apiKey = process.env.OPENROUTER_API_KEY || process.env.API_KEY;
+        if (!apiKey) throw new Error("OPENROUTER_API_KEY is not configured.");
+        const ai = new OpenRouterAI({ apiKey });
 
         const stylePrompt = `
 Generate 3 distinct, highly evocative design directions for: "${trimmedInput}".
@@ -432,8 +432,8 @@ Return ONLY RAW HTML. No markdown fences.
 
   return (
     <>
-        <a href="https://x.com/ammaar" target="_blank" rel="noreferrer" className={`creator-credit ${hasStarted ? 'hide-on-mobile' : ''}`}>
-            created by @ammaar
+        <a href="https://github.com/malikali4129" target="_blank" rel="noreferrer" className={`creator-credit ${hasStarted ? 'hide-on-mobile' : ''}`}>
+            created by @malikali
         </a>
 
         <SideDrawer 
